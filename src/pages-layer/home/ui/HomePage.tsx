@@ -7,12 +7,14 @@ import { ProjectShowcase } from "@/src/widgets/project-showcase";
 import { SiteFooter } from "@/src/widgets/site-footer";
 import { SiteHeader } from "@/src/widgets/site-header";
 import { StatementSection } from "@/src/widgets/statement";
+import { ScrollReveal } from "@/src/features/scroll-reveal";
 
 export function HomePage() {
   return (
     <main className="site-shell">
       <div className="noise" aria-hidden="true" />
       <div className="cursor-glow" aria-hidden="true" />
+      <ScrollReveal />
       <SiteHeader />
       <HeroSection />
       <ExpertiseTicker />
