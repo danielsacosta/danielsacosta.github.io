@@ -199,7 +199,7 @@ button { color: inherit; }
 
 @media (max-width: 900px) {
   .experience-grid { grid-template-columns: 1fr; gap: 0; }
-  .experience-rail { min-height: auto; gap: 2rem; padding: 1.3rem 0 2rem; border-right: 0; }
+  .experience-rail { display: none; min-height: auto; gap: 2rem; padding: 1.3rem 0 2rem; border-right: 0; }
   .experience-rail p { max-width: 25rem; }
 }
 
