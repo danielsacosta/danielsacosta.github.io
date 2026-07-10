@@ -1,0 +1,48 @@
+export const runtimeNodes = [
+  {
+    id: "commit",
+    icon: "C",
+    step: "01 / source",
+    label: "commit",
+    status: "change detected",
+    line: "intent enters the system",
+    metric: "12s",
+    description: "A change is captured with enough context to be safely moved forward.",
+    tone: "lime",
+  },
+  {
+    id: "pipeline",
+    icon: "P",
+    step: "02 / delivery",
+    label: "pipeline",
+    status: "checks passing",
+    line: "quality gates are green",
+    metric: "100%",
+    description: "Automation turns intent into a repeatable, observable delivery path.",
+    tone: "violet",
+  },
+  {
+    id: "runtime",
+    icon: "R",
+    step: "03 / runtime",
+    label: "runtime",
+    status: "healthy",
+    line: "services hold steady",
+    metric: "99.98%",
+    description: "The system is doing useful work, isolated from surprises at the edge.",
+    tone: "orange",
+  },
+  {
+    id: "signal",
+    icon: "S",
+    step: "04 / feedback",
+    label: "signal",
+    status: "telemetry live",
+    line: "feedback closes the loop",
+    metric: "07",
+    description: "Metrics and traces turn hidden runtime state into the next decision.",
+    tone: "blue",
+  },
+] as const;
+
+export type RuntimeNode = (typeof runtimeNodes)[number];
