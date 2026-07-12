@@ -64,4 +64,7 @@ test("keeps the experience interactive and accessible", async () => {
   assert.match(css, /--muted:\s*#8B8E96/i);
   assert.match(css, /--line:\s*#30343D/i);
   assert.match(css, /--signal:\s*#285CFF/i);
+  const favicon = await readFile(new URL("../public/favicon.svg", import.meta.url), "utf8");
+  assert.match(favicon, /#F4F4F0/gi);
+  assert.doesNotMatch(favicon, /#D8FF47|#A79BFF/i);
 });
