@@ -28,11 +28,11 @@ export function SiteHeader() {
         className={`site-nav ${menuOpen ? "is-open" : ""}`}
         aria-label="Primary navigation"
       >
-        <a href="#work" onClick={closeMenu}>
-          Work
-        </a>
         <a href="#experience" onClick={closeMenu}>
           Experience
+        </a>
+        <a href="#work" onClick={closeMenu}>
+          Work
         </a>
         <a href="#contact" onClick={closeMenu}>
           Contact

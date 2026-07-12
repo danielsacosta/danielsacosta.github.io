@@ -1,5 +1,11 @@
 import { siteConfig } from "@/src/shared/config";
 
+const toolset = [
+  { label: "Build", items: ["TypeScript", "React", "Python", "Go"] },
+  { label: "Ship", items: ["AWS", "CI/CD", "Docker", "Terraform"] },
+  { label: "Operate", items: ["Kubernetes", "Kafka", "Postgres", "Observability"] },
+] as const;
+
 export function HeroSection() {
   return (
     <section className="hero section-wrap" id="top">
@@ -38,6 +44,24 @@ export function HeroSection() {
           <span>Available for meaningful problems</span>
         </div>
       </div>
+
+      <aside className="hero-toolset" aria-label="Core tools and technologies">
+        <div className="toolset-header">
+          <span className="section-kicker"><span>TOOLS</span> / HIGH-SIGNAL STACK</span>
+          <span className="toolset-count">03 GROUPS</span>
+        </div>
+        <p className="toolset-intro">The tools I use to move from idea to stable runtime.</p>
+        <div className="toolset-groups">
+          {toolset.map((group) => (
+            <div className="toolset-group" key={group.label}>
+              <span className="toolset-group-label">{group.label}</span>
+              <div className="toolset-items">
+                {group.items.map((item) => <span key={item}>{item}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </aside>
     </section>
   );
 }

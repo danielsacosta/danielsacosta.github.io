@@ -31,6 +31,9 @@ test("server-renders the DevOps portfolio", async () => {
   const html = await response.text();
   assert.match(html, /Daniel Santiago — DevOps \/ Platform Engineering/i);
   assert.match(html, /See selected work/i);
+  assert.match(html, /TypeScript/i);
+  assert.match(html, /AWS/i);
+  assert.match(html, /CI\/CD/i);
   assert.match(html, /BrewRelay/i);
   assert.match(html, /Morphix/i);
   assert.match(html, /MediCore/i);
