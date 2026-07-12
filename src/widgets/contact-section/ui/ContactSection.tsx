@@ -13,15 +13,17 @@ export function ContactSection() {
     setStatus("sending");
 
     const form = new FormData(event.currentTarget);
-    const response = await fetch("/api/contact", {
+    const body = new URLSearchParams();
+    form.forEach((value, key) => {
+      if (typeof value === "string") {
+        body.append(key, value);
+      }
+    });
+
+    const response = await fetch("/", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: form.get("name"),
-        email: form.get("email"),
-        message: form.get("message"),
-        company: form.get("company"),
-      }),
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: body.toString(),
     }).catch(() => null);
 
     if (response?.ok) {
@@ -53,7 +55,14 @@ export function ContactSection() {
           <span>MESSAGE / 01</span>
           <span>PRIVATE CHANNEL</span>
         </div>
-        <form className="contact-form" onSubmit={handleSubmit}>
+        <form
+          className="contact-form"
+          name="contact"
+          method="POST"
+          data-netlify="true"
+          onSubmit={handleSubmit}
+        >
+          <input type="hidden" name="form-name" value="contact" />
           <label className="form-field">
             <span>Your name</span>
             <input name="name" type="text" autoComplete="name" placeholder="Jane Doe" required maxLength={80} />
