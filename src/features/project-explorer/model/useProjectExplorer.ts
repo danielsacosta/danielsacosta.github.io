@@ -1,5 +1,3 @@
-"use client";
-
 import { useMemo, useState } from "react";
 import { projects, type ProjectCategory } from "@/src/entities/project";
 

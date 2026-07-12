@@ -1,5 +1,3 @@
-"use client";
-
 import { projectFilters } from "@/src/entities/project";
 import { useProjectExplorer } from "@/src/features/project-explorer";
 

@@ -1,5 +1,3 @@
-"use client";
-
 import { useSiteNavigation } from "@/src/features/site-navigation";
 
 export function SiteHeader() {

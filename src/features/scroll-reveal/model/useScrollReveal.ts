@@ -1,5 +1,3 @@
-"use client";
-
 import { animate, stagger, type JSAnimation } from "animejs";
 import { useEffect } from "react";
 

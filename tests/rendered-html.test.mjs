@@ -2,67 +2,28 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-async function render() {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
-
-  return worker.fetch(
-    new Request("http://localhost/", {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
-  );
+async function readBuiltPage() {
+  return readFile(new URL("../dist/index.html", import.meta.url), "utf8");
 }
 
-test("server-renders the DevOps portfolio", async () => {
-  const response = await render();
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
-
-  const html = await response.text();
+test("builds the Vite application shell", async () => {
+  const html = await readBuiltPage();
+  assert.match(html, /<div id="root"><\/div>/i);
   assert.match(html, /Daniel Santiago — DevOps \/ Platform Engineering/i);
-  assert.match(html, /See selected work/i);
-  assert.match(html, /TypeScript/i);
-  assert.match(html, /AWS/i);
-  assert.match(html, /CI\/CD/i);
-  assert.match(html, /contact-form/i);
-  assert.match(html, /DIRECT COMPOSE/i);
-  assert.match(html, /Gmail/i);
-  assert.match(html, /Outlook/i);
-  assert.match(html, /mailto:santiagoacosta1013@gmail.com/i);
-  assert.doesNotMatch(html, /data-netlify|form-name|Choose a channel|Your email|name="subject"|name="message"/i);
-  assert.match(html, /project-grid/i);
-  assert.doesNotMatch(html, /project-inspector|selected \/ 01/i);
-  assert.match(html, /BrewRelay/i);
-  assert.match(html, /Morphix/i);
-  assert.match(html, /MediCore/i);
-  assert.match(html, /DevOps Jr/i);
-  assert.match(html, /FinMaq \| Financiamos su máquina/i);
-  assert.match(html, /Mobile Developer/i);
-  assert.match(html, /Payments Way Solutions SAS/i);
-  assert.match(html, /Rational Software COL/i);
-  assert.match(html, /Full Stack Developer/i);
-  assert.doesNotMatch(html, /Programador full stack/i);
-  assert.doesNotMatch(html, /delivery topology|trace \/ live|ticker-track|closing-orbit/i);
-  assert.doesNotMatch(html, /site-footer|React · TypeScript · Vite · Bun/i);
-  assert.doesNotMatch(html, /Your site is taking shape|codex-preview|react-loading-skeleton/i);
+  assert.match(html, /src="\/assets\/index-[^"]+\.js"/i);
+  assert.match(html, /favicon\.svg/i);
 });
 
-test("keeps the experience interactive and accessible", async () => {
-  const html = await (await render()).text();
+test("keeps the portfolio content and styles in the Vite source", async () => {
+  const html = await readFile(new URL("../src/pages-layer/home/ui/HomePage.tsx", import.meta.url), "utf8");
   const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
-  assert.match(html, /aria-label="Filter projects"/i);
-  assert.match(html, /aria-live="polite"/i);
-  assert.match(html, /aria-controls="site-navigation"/i);
+  const contact = await readFile(new URL("../src/widgets/contact-section/ui/ContactSection.tsx", import.meta.url), "utf8");
+  const siteConfig = await readFile(new URL("../src/shared/config/site.ts", import.meta.url), "utf8");
+  assert.match(html, /ContactSection/);
+  assert.match(contact, /Gmail/i);
+  assert.match(contact, /Outlook/i);
+  assert.match(siteConfig, /santiagoacosta1013@gmail.com/i);
+  assert.doesNotMatch(contact, /data-netlify|form-name|Your email|name="subject"|name="message"/i);
   assert.match(css, /prefers-reduced-motion/i);
   assert.match(css, /--background:\s*#08090B/i);
   assert.match(css, /--surface:\s*#111318/i);

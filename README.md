@@ -5,21 +5,21 @@ Personal portfolio for Daniel Santiago Acosta, built around real systems from th
 ## Stack
 
 - React 19 + TypeScript
-- Vite 8 through Vinext for the Sites / Cloudflare runtime
+- Vite 8 for a static client-side application
 - Bun 1.3.14 for dependency management and scripts
-- Anime.js 4 timeline for the interactive delivery topology hero
+- Anime.js 4 for the interactive portfolio sections
 - CSS-driven visual system with responsive layouts and reduced-motion support
 
 ## Frontend architecture
 
-The frontend follows Feature-Sliced Design with a thin Vinext route adapter:
+The frontend follows Feature-Sliced Design and is bootstrapped directly by Vite:
 
-- `app/` — framework routing and layout entrypoints only.
+- `index.html` and `src/main.tsx` — Vite document shell and React entrypoint.
 - `src/shared/` — site configuration and cross-cutting utilities.
 - `src/entities/` — portfolio domain data such as projects and runtime nodes.
 - `src/features/` — stateful user interactions and animation behavior.
 - `src/widgets/` — composed sections such as the hero, project explorer and contact channel.
-- `src/pages-layer/` — page composition. It is intentionally named this way because Vinext reserves `src/pages/` for its Pages Router.
+- `src/pages-layer/` — page composition.
 
 Dependencies flow downward from page composition to widgets, features/entities and shared code; slices do not import from higher layers.
 
@@ -30,7 +30,7 @@ bun install
 bun run dev
 ```
 
-The local site runs at `http://localhost:3000`.
+The local site runs at `http://localhost:5173`.
 
 ## Validation
 
