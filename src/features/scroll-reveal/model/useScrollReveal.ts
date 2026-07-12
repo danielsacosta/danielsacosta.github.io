@@ -7,7 +7,7 @@ const REVEAL_SELECTOR =
   ".experience-section, .work-section, .closing-section";
 
 const REVEAL_CHILD_SELECTOR =
-  ".section-kicker, .section-title, .section-heading-note, .experience-entry, .project-card, .project-inspector, .closing-content > *";
+  ".section-kicker, .section-title, .section-heading-note, .experience-entry, .project-card, .closing-content > *";
 
 export function useScrollReveal() {
   useEffect(() => {

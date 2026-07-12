@@ -36,6 +36,8 @@ test("server-renders the DevOps portfolio", async () => {
   assert.match(html, /CI\/CD/i);
   assert.match(html, /contact-form/i);
   assert.match(html, /Your email/i);
+  assert.match(html, /project-grid/i);
+  assert.doesNotMatch(html, /project-inspector|selected \/ 01/i);
   assert.match(html, /BrewRelay/i);
   assert.match(html, /Morphix/i);
   assert.match(html, /MediCore/i);
