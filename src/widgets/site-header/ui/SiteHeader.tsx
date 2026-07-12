@@ -31,12 +31,6 @@ export function SiteHeader() {
         <a href="#work" onClick={closeMenu}>
           Work
         </a>
-        <a href="#approach" onClick={closeMenu}>
-          Approach
-        </a>
-        <a href="#about" onClick={closeMenu}>
-          About
-        </a>
         <a href="#experience" onClick={closeMenu}>
           Experience
         </a>

@@ -4,10 +4,10 @@ import { animate, stagger, type JSAnimation } from "animejs";
 import { useEffect } from "react";
 
 const REVEAL_SELECTOR =
-  ".statement-section, .experience-section, .work-section, .approach-section, .closing-section, .site-footer";
+  ".experience-section, .work-section, .closing-section";
 
 const REVEAL_CHILD_SELECTOR =
-  ".section-kicker, .section-title, .section-heading-note, .statement-grid > *, .principles-row > div, .experience-entry, .project-card, .project-inspector, .capability-card, .closing-content > *, .site-footer > *";
+  ".section-kicker, .section-title, .section-heading-note, .experience-entry, .project-card, .project-inspector, .closing-content > *";
 
 export function useScrollReveal() {
   useEffect(() => {

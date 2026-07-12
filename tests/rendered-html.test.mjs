@@ -39,8 +39,8 @@ test("server-renders the DevOps portfolio", async () => {
   assert.match(html, /Mobile Developer/i);
   assert.match(html, /Payments Way Solutions SAS/i);
   assert.match(html, /Rational Software COL/i);
-  assert.match(html, /DevOps · Platform Engineering/i);
   assert.doesNotMatch(html, /delivery topology|trace \/ live|ticker-track|closing-orbit/i);
+  assert.doesNotMatch(html, /site-footer|React · TypeScript · Vite · Bun/i);
   assert.doesNotMatch(html, /Your site is taking shape|codex-preview|react-loading-skeleton/i);
 });
 
