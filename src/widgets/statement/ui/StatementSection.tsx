@@ -1,21 +1,20 @@
 export function StatementSection() {
   return (
     <section className="section-wrap statement-section" id="about">
-      <div className="section-kicker"><span>02</span> / THE SIGNAL</div>
+      <div className="section-kicker"><span>02</span> / POSITION</div>
       <div className="statement-grid">
         <h2 className="statement-title">
           Infrastructure is not background. <em>It is the product.</em>
         </h2>
         <div className="statement-copy">
           <p>
-            The best systems disappear into the experience they enable. My work
-            lives in that layer: the workflows, guardrails and feedback loops
-            that help teams ship with confidence.
+            I work in the layer between a product idea and a reliable runtime:
+            the workflows, guardrails and feedback loops that help teams ship
+            with confidence.
           </p>
           <p className="statement-aside">
-            <span className="aside-mark">↳</span> Currently exploring the
-            intersection of cloud architecture, developer experience and
-            security-minded operations.
+            <span className="aside-mark">↳</span> Cloud architecture / developer
+            experience / security-minded operations.
           </p>
         </div>
       </div>

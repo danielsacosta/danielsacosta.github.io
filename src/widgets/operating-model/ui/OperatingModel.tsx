@@ -3,8 +3,6 @@
 import { architectureNodes } from "@/src/entities/architecture-node";
 import { useArchitectureHover } from "@/src/features/architecture-hover";
 
-const mapLines = ["one", "two", "three"] as const;
-
 export function OperatingModel() {
   const { hoveredIndex, setHoveredIndex } = useArchitectureHover();
 
@@ -12,39 +10,28 @@ export function OperatingModel() {
     <section className="section-wrap approach-section" id="approach">
       <div className="section-heading-row">
         <div>
-          <div className="section-kicker"><span>04</span> / OPERATING MODEL</div>
+          <div className="section-kicker"><span>04</span> / HOW I WORK</div>
           <h2 className="section-title">From intent<br /><em>to signal.</em></h2>
         </div>
         <p className="section-heading-note">A delivery loop that keeps architecture<br />close to the people using it.</p>
       </div>
 
       <div className={`architecture-map ${hoveredIndex !== null ? "is-hovering" : ""}`}>
-        {mapLines.map((line, lineIndex) => (
-          <div
-            className={`map-line map-line-${line} ${
-              hoveredIndex !== null &&
-              (hoveredIndex === lineIndex || hoveredIndex === lineIndex + 1)
-                ? "is-active"
-                : ""
-            }`}
-            key={line}
-          >
-            <i className="map-packet" />
-          </div>
-        ))}
+        <div className="map-caption"><span>the loop</span> observe → learn → simplify → ship again</div>
         {architectureNodes.map((node, index) => (
-          <div
+          <button
             className={`architecture-node node-${index + 1} node-${node.tone} ${hoveredIndex === index ? "is-hovered" : ""}`}
             key={node.label}
             onMouseEnter={() => setHoveredIndex(index)}
             onMouseLeave={() => setHoveredIndex(null)}
+            onFocus={() => setHoveredIndex(index)}
+            onBlur={() => setHoveredIndex(null)}
           >
             <div className="node-ring"><span>{String(index + 1).padStart(2, "0")}</span></div>
             <strong>{node.label}</strong>
             <small>{node.sublabel}</small>
-          </div>
+          </button>
         ))}
-        <div className="map-caption"><span>the loop</span> observe → learn → simplify → ship again</div>
       </div>
 
       <div className="capability-grid">

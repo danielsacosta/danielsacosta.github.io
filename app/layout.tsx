@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Daniel Santiago — DevOps & Platform Engineering",
+  title: "Daniel Santiago — DevOps / Platform Engineering",
   description:
-    "A DevOps and platform engineering portfolio by Daniel Santiago Acosta: delivery systems, cloud architecture, observability and security-minded operations.",
+    "DevOps and platform engineering portfolio by Daniel Santiago Acosta. Delivery systems, cloud architecture and resilient operations.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

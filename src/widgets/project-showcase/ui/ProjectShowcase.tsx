@@ -17,10 +17,10 @@ export function ProjectShowcase() {
     <section className="section-wrap work-section" id="work">
       <div className="section-heading-row">
         <div>
-          <div className="section-kicker"><span>03</span> / SELECTED SYSTEMS</div>
+          <div className="section-kicker"><span>03</span> / SELECTED WORK</div>
           <h2 className="section-title">Proof of work<span className="lime-dot">.</span></h2>
         </div>
-        <p className="section-heading-note">A field guide to the systems I build,<br />operate and keep learning from.</p>
+        <p className="section-heading-note">Five systems that show<br />how I think and ship.</p>
       </div>
 
       <div className="filter-row" role="group" aria-label="Filter projects">
@@ -34,7 +34,7 @@ export function ProjectShowcase() {
             {filter.label}
           </button>
         ))}
-        <span className="filter-count">{String(visibleProjects.length).padStart(2, "0")} / 07</span>
+        <span className="filter-count">{String(visibleProjects.length).padStart(2, "0")} / 05</span>
       </div>
 
       <div className="project-layout">
@@ -69,7 +69,7 @@ export function ProjectShowcase() {
         </div>
 
         <aside className={`project-inspector accent-${activeProject.accent}`} aria-live="polite">
-          <div className="inspector-topline"><span>selected / {activeProject.signal}</span><span className="inspector-pulse"><i /> live read</span></div>
+          <div className="inspector-topline"><span>selected / {activeProject.signal}</span><span>case file</span></div>
           <div className="inspector-title-row">
             <div>
               <span className="inspector-type">{activeProject.type}</span>
