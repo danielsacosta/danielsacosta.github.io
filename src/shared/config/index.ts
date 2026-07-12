@@ -1,1 +1,1 @@
-export { contactMailto, siteConfig } from "./site";
+export { siteConfig } from "./site";
