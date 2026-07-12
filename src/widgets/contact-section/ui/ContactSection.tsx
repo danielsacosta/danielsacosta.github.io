@@ -12,7 +12,8 @@ export function ContactSection() {
     event.preventDefault();
     setStatus("sending");
 
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const body = new URLSearchParams();
     form.forEach((value, key) => {
       if (typeof value === "string") {
@@ -27,7 +28,7 @@ export function ContactSection() {
     }).catch(() => null);
 
     if (response?.ok) {
-      event.currentTarget.reset();
+      formElement.reset();
       setStatus("success");
       return;
     }
