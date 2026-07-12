@@ -29,8 +29,8 @@ test("server-renders the DevOps portfolio", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /Daniel Santiago — DevOps &amp; Platform Engineering/i);
-  assert.match(html, /Make complex/i);
+  assert.match(html, /Daniel Santiago — DevOps \/ Platform Engineering/i);
+  assert.match(html, /See selected work/i);
   assert.match(html, /BrewRelay/i);
   assert.match(html, /Morphix/i);
   assert.match(html, /MediCore/i);
@@ -39,7 +39,8 @@ test("server-renders the DevOps portfolio", async () => {
   assert.match(html, /Mobile Developer/i);
   assert.match(html, /Payments Way Solutions SAS/i);
   assert.match(html, /Rational Software COL/i);
-  assert.match(html, /React · TypeScript · Vite · Bun/i);
+  assert.match(html, /DevOps · Platform Engineering/i);
+  assert.doesNotMatch(html, /delivery topology|trace \/ live|ticker-track|closing-orbit/i);
   assert.doesNotMatch(html, /Your site is taking shape|codex-preview|react-loading-skeleton/i);
 });
 

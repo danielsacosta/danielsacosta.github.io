@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     shortcut: "/favicon.svg",
   },
   openGraph: {
-    title: "Daniel Santiago — DevOps & Platform Engineering",
+    title: "Daniel Santiago — DevOps / Platform Engineering",
     description:
-      "Make complex feel calm. Explore Daniel Santiago's systems, delivery loops and platform work.",
+      "Selected systems, delivery loops and platform work by Daniel Santiago Acosta.",
     type: "website",
     images: [
       {
@@ -36,8 +36,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Daniel Santiago — DevOps & Platform Engineering",
-    description: "Make complex feel calm.",
+    title: "Daniel Santiago — DevOps / Platform Engineering",
+    description: "Selected systems, delivery loops and platform work.",
     images: ["/og.png"],
   },
 };
