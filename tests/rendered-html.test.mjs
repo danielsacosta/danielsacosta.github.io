@@ -58,4 +58,10 @@ test("keeps the experience interactive and accessible", async () => {
   assert.match(html, /aria-live="polite"/i);
   assert.match(html, /aria-controls="site-navigation"/i);
   assert.match(css, /prefers-reduced-motion/i);
+  assert.match(css, /--background:\s*#08090B/i);
+  assert.match(css, /--surface:\s*#111318/i);
+  assert.match(css, /--foreground:\s*#F4F4F0/i);
+  assert.match(css, /--muted:\s*#8B8E96/i);
+  assert.match(css, /--line:\s*#30343D/i);
+  assert.match(css, /--signal:\s*#285CFF/i);
 });
