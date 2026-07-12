@@ -44,7 +44,7 @@ export const experiences: Experience[] = [
     current: false,
   },
   {
-    role: "Programador full stack",
+    role: "Full Stack Developer",
     company: "Rational Software COL",
     employmentType: "",
     period: "Sep 2022 — Mar 2023 · 7 mos",
