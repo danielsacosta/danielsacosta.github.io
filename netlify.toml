@@ -4,3 +4,6 @@
 
 [build.environment]
   BUN_VERSION = "1.3.14"
+  # This is a Vite app. Prevent a stale Next.js plugin configured in the
+  # Netlify dashboard from post-processing the Vite output.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
