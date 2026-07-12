@@ -43,7 +43,7 @@ bun run lint
 ## Content source
 
 The portfolio maps five public repositories from
-[Daniel-Santiago-Acosta-1013](https://github.com/Daniel-Santiago-Acosta-1013):
+[danielsacosta](https://github.com/danielsacosta):
 
 - BrewRelay — React/Vite, Go, Kafka, Debezium, Terraform and AWS
 - Morphix — React/Vite, FastAPI, Step Functions, SQS, ECS and AWS

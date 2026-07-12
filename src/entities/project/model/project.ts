@@ -27,7 +27,7 @@ export const projects: Project[] = [
     architecture: "Postgres → Debezium → Kafka → Barista worker",
     detail:
       "The strongest proof that you think in boundaries: the API owns the transaction, the worker owns consumption, and infrastructure owns delivery plus observability.",
-    url: "https://github.com/Daniel-Santiago-Acosta-1013/BrewRelay",
+    url: "https://github.com/danielsacosta/BrewRelay",
     accent: "acid",
   },
   {
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     architecture: "S3 → Lambda → Step Functions → SQS → ECS",
     detail:
       "This is platform thinking in product form: presigned URLs, explicit domain boundaries, queue buffering, DLQ safety and deployable infrastructure as one system.",
-    url: "https://github.com/Daniel-Santiago-Acosta-1013/Morphix",
+    url: "https://github.com/danielsacosta/Morphix",
     accent: "violet",
   },
   {
@@ -57,7 +57,7 @@ export const projects: Project[] = [
     architecture: "Feature slices → CQRS → PostgreSQL → AWS",
     detail:
       "A practical system where developer experience matters: Bun on the frontend, uv on Python, and clear command/query boundaries behind the UI.",
-    url: "https://github.com/Daniel-Santiago-Acosta-1013/KabanQ",
+    url: "https://github.com/danielsacosta/KabanQ",
     accent: "blue",
   },
   {
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     architecture: "Kustomize → Traefik → Services → Prometheus",
     detail:
       "The repository reads like an operations playbook: cluster lifecycle, task-driven workflows, metrics, dashboards and explicit destruction paths.",
-    url: "https://github.com/Daniel-Santiago-Acosta-1013/MediCore",
+    url: "https://github.com/danielsacosta/MediCore",
     accent: "orange",
   },
   {
@@ -87,7 +87,7 @@ export const projects: Project[] = [
     architecture: "Write API ↔ projections ↔ Read API + realtime",
     detail:
       "A clear signal of architectural range: you separate workloads by responsibility and treat migrations, deploys and realtime behavior as first-class concerns.",
-    url: "https://github.com/Daniel-Santiago-Acosta-1013/RifaApp",
+    url: "https://github.com/danielsacosta/RifaApp",
     accent: "pink",
   },
 ];
