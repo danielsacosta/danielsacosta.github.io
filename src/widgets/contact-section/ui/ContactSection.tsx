@@ -1,47 +1,47 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { siteConfig } from "@/src/shared/config";
 
-type FormStatus = "idle" | "sending" | "success" | "error";
+type MailProvider = "gmail" | "outlook" | "mail";
+
+const DEFAULT_SUBJECT = "Let's work together";
+const DEFAULT_MESSAGE = `Hi Daniel,
+
+I came across your portfolio and would like to connect.
+
+Best,`;
 
 export function ContactSection() {
-  const [status, setStatus] = useState<FormStatus>("idle");
+  const [error, setError] = useState("");
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setStatus("sending");
-
-    const formElement = event.currentTarget;
-    const form = new FormData(formElement);
-    const body = new URLSearchParams();
-    form.forEach((value, key) => {
-      if (typeof value === "string") {
-        body.append(key, value);
-      }
+  function handleCompose(provider: MailProvider) {
+    const mailParams = new URLSearchParams({
+      subject: DEFAULT_SUBJECT,
+      body: DEFAULT_MESSAGE,
     });
 
-    const response = await fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: body.toString(),
-    }).catch(() => null);
+    const composeUrl = provider === "gmail"
+      ? `https://mail.google.com/mail/?${new URLSearchParams({
+        view: "cm",
+        fs: "1",
+        to: siteConfig.email,
+        su: DEFAULT_SUBJECT,
+        body: DEFAULT_MESSAGE,
+      }).toString()}`
+      : provider === "outlook"
+        ? `https://outlook.live.com/mail/0/deeplink/compose?${new URLSearchParams({
+          to: siteConfig.email,
+          subject: DEFAULT_SUBJECT,
+          body: DEFAULT_MESSAGE,
+        }).toString()}`
+        : `mailto:${siteConfig.email}?${mailParams.toString()}`;
 
-    if (response?.ok) {
-      formElement.reset();
-      setStatus("success");
-      return;
+    const composeWindow = window.open(composeUrl, "_blank", "noopener,noreferrer");
+    if (!composeWindow) {
+      setError("Allow pop-ups to open your mail client in a new tab.");
     }
-
-    setStatus("error");
   }
-
-  const statusMessage = {
-    idle: "",
-    sending: "Sending message...",
-    success: "Message sent. I’ll get back to you soon.",
-    error: "Could not send it right now. Use the direct email below.",
-  }[status];
 
   return (
     <section className="section-wrap closing-section" id="contact">
@@ -54,43 +54,33 @@ export function ContactSection() {
       <div className="contact-form-panel">
         <div className="contact-form-header">
           <span>MESSAGE / 01</span>
-          <span>PRIVATE CHANNEL</span>
+          <span>DIRECT COMPOSE</span>
         </div>
-        <form
-          className="contact-form"
-          name="contact"
-          method="POST"
-          data-netlify="true"
-          onSubmit={handleSubmit}
-        >
-          <input type="hidden" name="form-name" value="contact" />
-          <label className="form-field">
-            <span>Your name</span>
-            <input name="name" type="text" autoComplete="name" placeholder="Jane Doe" required maxLength={80} />
-          </label>
-          <label className="form-field">
-            <span>Your email</span>
-            <input name="email" type="email" autoComplete="email" placeholder="jane@company.com" required maxLength={160} />
-          </label>
-          <label className="form-field">
-            <span>Message</span>
-            <textarea name="message" placeholder="Tell me what you are working on..." required maxLength={4000} rows={5} />
-          </label>
-          <label className="form-honeypot" aria-hidden="true">
-            <span>Company</span>
-            <input name="company" tabIndex={-1} autoComplete="off" />
-          </label>
-          <button className="button button-primary contact-submit" type="submit" disabled={status === "sending"}>
-            {status === "sending" ? "Sending..." : "Send message"}
-            <span>↗</span>
-          </button>
-          <p className={`contact-form-status is-${status}`} role="status" aria-live="polite">
-            {statusMessage}
+        <div className="contact-compose">
+          <div className="contact-compose-recipient">
+            <span>TO</span>
+            <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+          </div>
+
+          <div className="contact-compose-actions" role="group" aria-label="Choose an email client">
+            <button className="contact-client-button is-gmail" type="button" onClick={() => handleCompose("gmail")}>
+              <span><strong>Gmail</strong><small>OPEN NEW TAB</small></span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <button className="contact-client-button is-outlook" type="button" onClick={() => handleCompose("outlook")}>
+              <span><strong>Outlook</strong><small>OPEN NEW TAB</small></span>
+              <span aria-hidden="true">↗</span>
+            </button>
+            <button className="contact-client-button is-mail" type="button" onClick={() => handleCompose("mail")}>
+              <span><strong>Mail app</strong><small>OPEN NEW TAB</small></span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <p className={`contact-form-status ${error ? "is-error" : ""}`} role="status" aria-live="polite">
+            {error}
           </p>
-          <p className="contact-form-direct">
-            Or email directly: <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
-          </p>
-        </form>
+        </div>
       </div>
 
       <div className="closing-meta"><span>{siteConfig.name}</span><span>DevOps / Platform Engineering</span><span>© {new Date().getFullYear()}</span></div>

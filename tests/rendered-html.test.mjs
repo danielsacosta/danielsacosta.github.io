@@ -35,7 +35,11 @@ test("server-renders the DevOps portfolio", async () => {
   assert.match(html, /AWS/i);
   assert.match(html, /CI\/CD/i);
   assert.match(html, /contact-form/i);
-  assert.match(html, /Your email/i);
+  assert.match(html, /DIRECT COMPOSE/i);
+  assert.match(html, /Gmail/i);
+  assert.match(html, /Outlook/i);
+  assert.match(html, /mailto:santiagoacosta1013@gmail.com/i);
+  assert.doesNotMatch(html, /data-netlify|form-name|Choose a channel|Your email|name="subject"|name="message"/i);
   assert.match(html, /project-grid/i);
   assert.doesNotMatch(html, /project-inspector|selected \/ 01/i);
   assert.match(html, /BrewRelay/i);
