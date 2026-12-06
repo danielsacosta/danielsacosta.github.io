@@ -38,10 +38,10 @@ export type Role = {
 };
 
 export const experience: Role[] = [
-  { role: "DevOps Jr", company: "FinMaq | Financiamos su máquina", type: "Full-time", start: "2025-03" },
+  { role: "DevOps Engineer", company: "FinMaq | Financiamos su máquina", type: "Full-time", start: "2025-03" },
   { role: "Mobile Developer", company: "Havane", type: "Part-time", location: "Colombia · Remote", start: "2023-10" },
-  { role: "Full-stack Developer", company: "Payments Way Solutions SAS", type: "Full-time", location: "Colombia · Remote", start: "2023-03", end: "2025-03" },
-  { role: "Full Stack Developer", company: "Rational Software COL", start: "2022-09", end: "2023-03" },
+  { role: "Full Stack Developer", company: "Payments Way Solutions SAS", type: "Full-time", location: "Colombia · Remote", start: "2023-03", end: "2025-03" },
+  { role: "Frontend Developer", company: "Rational Software COL", start: "2022-09", end: "2023-03" },
 ];
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
