@@ -6,15 +6,17 @@ export const site = {
   github: "https://github.com/danielsacosta",
   title: "Daniel Santiago Acosta — DevOps Engineer",
   description:
-    "DevOps engineer with four years of software experience: cloud infrastructure on AWS, delivery with GitHub Actions and observability with Grafana.",
+    "DevOps engineer with four years of software experience: cloud infrastructure on AWS with Terraform, delivery with Docker and GitHub Actions, and observability with Grafana.",
 } as const;
 
 export const statement =
-  "I build cloud infrastructure on AWS, automate delivery with GitHub Actions and keep systems observable with Grafana. Right now, I'm going deeper into Kubernetes.";
+  "I build cloud infrastructure on AWS with Terraform, ship with Docker and GitHub Actions, and keep systems observable with Grafana. Right now, I'm going deeper into Kubernetes.";
 
 export const skills = [
   { name: "AWS", area: "Cloud infrastructure" },
   { name: "GitHub Actions", area: "CI/CD pipelines" },
+  { name: "Terraform", area: "Infrastructure as code" },
+  { name: "Docker", area: "Containers" },
   { name: "Grafana", area: "Monitoring and dashboards" },
   { name: "Kubernetes", area: "Container orchestration — learning" },
 ];
