@@ -1,10 +1,10 @@
 import { defineConfig } from "astro/config";
 
-// Published on GitHub Pages as a project site:
-// https://danielsacosta.github.io/portfolio/
+// User site on GitHub Pages, served from the root:
+// https://danielsacosta.github.io/
 export default defineConfig({
   site: "https://danielsacosta.github.io",
-  base: "/portfolio",
+  base: "/",
   trailingSlash: "ignore",
   build: { inlineStylesheets: "always" },
 });

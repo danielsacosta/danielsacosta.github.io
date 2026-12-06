@@ -1,6 +1,6 @@
 # Santiago Acosta
 
-DevOps & Platform Engineer — [danielsacosta.github.io/portfolio](https://danielsacosta.github.io/portfolio/)
+DevOps Engineer — [danielsacosta.github.io](https://danielsacosta.github.io/)
 
 Built with Astro. Deployed to GitHub Pages via GitHub Actions.
 

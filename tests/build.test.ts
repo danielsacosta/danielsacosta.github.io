@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
 
-test("is built for the GitHub Pages base path", () => {
-  expect(html).toContain('href="/portfolio/favicon.svg"');
-  expect(html).toMatch(/\/portfolio\/_astro\/[^"]+\.webp/);
+test("is built for the site root", () => {
+  expect(html).toContain('href="/favicon.svg"');
+  expect(html).toMatch(/"\/_astro\/[^"]+\.webp/);
 });
 
 test("renders every section", () => {
