@@ -42,9 +42,6 @@ import detail from "../assets/bloqui/4-detalle.webp";
 
   .copy {
     text-align: center;
-    --cp: clamp(0, calc((var(--p, 0) - 0.02) * 6), 1);
-    opacity: var(--cp);
-    transform: translateY(calc((1 - var(--cp)) * 40px));
   }
   .name {
     font-size: clamp(64px, 10vw, 150px);
@@ -60,7 +57,7 @@ import detail from "../assets/bloqui/4-detalle.webp";
   .summary span { display: block; color: var(--muted); }
   .actions {
     display: flex; justify-content: center; gap: 12px; margin-top: 32px;
-    --ap: clamp(0, calc((var(--p, 0) - 0.55) * 5), 1);
+    --ap: clamp(0, calc((var(--p, 0) - 0.4) * 5), 1);
     opacity: var(--ap);
     transform: translateY(calc((1 - var(--ap)) * 20px));
     pointer-events: var(--pe, none);
@@ -84,14 +81,14 @@ import detail from "../assets/bloqui/4-detalle.webp";
 
   .center {
     position: relative; z-index: 2;
-    --rise: clamp(0, calc(var(--p, 0) * 2.2), 1);
-    transform: translateY(calc((1 - var(--rise)) * 55vh)) scale(calc(0.9 + var(--rise) * 0.1));
+    --rise: clamp(0, calc(var(--p, 0) * 2.4), 1);
+    transform: translateY(calc((1 - var(--rise)) * 30vh)) scale(calc(0.9 + var(--rise) * 0.1));
   }
   .side {
     position: absolute; top: clamp(32px, 5vh, 56px); left: 50%;
     width: clamp(160px, min(18vw, 31vh), 270px);
     margin-top: clamp(30px, 4vh, 56px);
-    --spread: clamp(0, calc((var(--p, 0) - 0.3) * 3), 1);
+    --spread: clamp(0, calc((var(--p, 0) - 0.22) * 3), 1);
     opacity: var(--spread);
   }
   .left  { transform: translateX(calc(-50% - var(--spread) * 118%)) scale(calc(0.86 + var(--spread) * 0.06)); }
@@ -99,7 +96,10 @@ import detail from "../assets/bloqui/4-detalle.webp";
 
   @media (max-width: 600px) {
     .project { height: 280vh; }
-    .actions { flex-wrap: wrap; }
+    .name { font-size: 22vw; }
+    .summary { font-size: 22px; }
+    .actions { flex-wrap: wrap; padding-inline: var(--pad); }
+    .actions .button { flex: 1; }
     .left  { transform: translateX(calc(-50% - var(--spread) * 82%)) scale(0.86); }
     .right { transform: translateX(calc(-50% + var(--spread) * 82%)) scale(0.86); }
   }

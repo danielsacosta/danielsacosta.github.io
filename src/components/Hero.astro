@@ -1,6 +1,5 @@
 ---
-import { site, statement } from "../data/site";
-const words = statement.split(" ");
+import { site } from "../data/site";
 ---
 
 <section class="hero" id="top" data-hero>
@@ -10,14 +9,6 @@ const words = statement.split(" ");
       <span class="in" style="--d: 220ms">Santiago</span>
     </h1>
     <p class="role in" style="--d: 480ms">{site.role}, based in Colombia.</p>
-  </div>
-</section>
-
-<section class="statement" data-scene="statement">
-  <div class="sticky">
-    <p class="wrap words" aria-label={statement}>
-      {words.map((w) => <span aria-hidden="true">{w} </span>)}
-    </p>
   </div>
 </section>
 
@@ -42,7 +33,8 @@ const words = statement.split(" ");
   .title span { display: block; }
   .role {
     margin-top: clamp(24px, 3vw, 40px);
-    font-size: clamp(22px, 2.2vw, 30px);
+    font-size: clamp(24px, 2.2vw, 30px);
+    line-height: 1.25;
     color: var(--muted);
     letter-spacing: -0.02em;
   }
@@ -52,30 +44,11 @@ const words = statement.split(" ");
   }
   @keyframes in { to { opacity: 1; transform: none; } }
 
-  .statement { height: 260vh; }
-  .sticky {
-    position: sticky; top: 0; height: 100svh;
-    display: flex; align-items: center;
-  }
-  .words {
-    font-size: clamp(32px, 4.6vw, 68px);
-    line-height: 1.12;
-    letter-spacing: -0.035em;
-    font-weight: 500;
-    max-width: calc(var(--max));
-  }
-  .words span { color: var(--ink); opacity: 0.16; transition: opacity 0.25s linear; }
-  .words span.on { opacity: 1; }
-  html:not(.js) .words span { opacity: 1; }
-
   @media (max-width: 600px) {
     .title { font-size: 21vw; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero-inner { transform: none; opacity: 1; }
     .js .in { animation: none; opacity: 1; transform: none; }
-    .statement { height: auto; padding-block: 160px; }
-    .sticky { position: static; height: auto; }
-    .words span { opacity: 1; }
   }
 </style>

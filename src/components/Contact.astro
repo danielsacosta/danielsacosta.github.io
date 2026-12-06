@@ -40,12 +40,17 @@ const [user, domain] = site.email.split("@");
   .email span { white-space: nowrap; }
   .email:hover { color: var(--ink); }
   .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  @media (max-width: 600px) {
+    .title { font-size: 15vw; }
+    .email { font-size: 6vw; }
+    .links .button { flex: 1; }
+  }
   .button.is-done { background: transparent; color: var(--ink); }
 
   .footer {
     padding-top: clamp(140px, 22vh, 240px);
     padding-bottom: 40px;
     color: var(--muted);
-    font-size: 16px;
+    font-size: 18px;
   }
 </style>

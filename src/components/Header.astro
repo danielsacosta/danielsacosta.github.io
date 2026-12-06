@@ -6,7 +6,8 @@ import { site } from "../data/site";
   <div class="wrap inner">
     <a href="#top" class="name">{site.shortName}</a>
     <nav>
-      <a href="#work">Work</a>
+      <a href="#experience" class="opt">Experience</a>
+      <a href="#work" class="opt">Work</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -18,7 +19,7 @@ import { site } from "../data/site";
     transition: background-color 0.5s var(--ease), backdrop-filter 0.5s var(--ease);
   }
   .header.is-scrolled {
-    background: rgba(10, 10, 10, 0.72);
+    background: rgba(10, 10, 10, 0.86);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
   }
@@ -29,6 +30,11 @@ import { site } from "../data/site";
   nav a:hover { color: var(--ink); }
   @media (max-width: 600px) {
     .inner { height: 64px; }
-    nav { gap: 24px; }
+    nav { gap: 20px; }
+    .name, nav a { font-size: 16px; }
+  }
+  @media (max-width: 480px) {
+    .opt { display: none; }
+    .name, nav a { font-size: 17px; }
   }
 </style>

@@ -6,11 +6,18 @@ export const site = {
   github: "https://github.com/danielsacosta",
   title: "Daniel Santiago Acosta — DevOps Engineer",
   description:
-    "DevOps engineer building cloud infrastructure on AWS, delivery pipelines with GitHub Actions and observability with Grafana.",
+    "DevOps engineer with four years of software experience: cloud infrastructure on AWS, delivery with GitHub Actions and observability with Grafana.",
 } as const;
 
 export const statement =
   "I build cloud infrastructure on AWS, automate delivery with GitHub Actions and keep systems observable with Grafana. Right now, I'm going deeper into Kubernetes.";
+
+export const skills = [
+  { name: "AWS", area: "Cloud infrastructure" },
+  { name: "GitHub Actions", area: "CI/CD pipelines" },
+  { name: "Grafana", area: "Monitoring and dashboards" },
+  { name: "Kubernetes", area: "Container orchestration — learning" },
+];
 
 export const project = {
   name: "bloqui",
@@ -20,11 +27,42 @@ export const project = {
   repo: "https://github.com/bloqui/bloqui.github.io",
 };
 
-export type Role = { role: string; company: string; start: number; end?: number };
+export type Role = {
+  role: string;
+  company: string;
+  type?: string;
+  location?: string;
+  /** "YYYY-MM" */
+  start: string;
+  end?: string;
+};
 
 export const experience: Role[] = [
-  { role: "DevOps Jr", company: "FinMaq", start: 2025 },
-  { role: "Mobile Developer", company: "Havane", start: 2023 },
-  { role: "Full-stack Developer", company: "Payments Way Solutions", start: 2023, end: 2025 },
-  { role: "Full-stack Developer", company: "Rational Software", start: 2022, end: 2023 },
+  { role: "DevOps Jr", company: "FinMaq | Financiamos su máquina", type: "Full-time", start: "2025-03" },
+  { role: "Mobile Developer", company: "Havane", type: "Part-time", location: "Colombia · Remote", start: "2023-10" },
+  { role: "Full-stack Developer", company: "Payments Way Solutions SAS", type: "Full-time", location: "Colombia · Remote", start: "2023-03", end: "2025-03" },
+  { role: "Full Stack Developer", company: "Rational Software COL", start: "2022-09", end: "2023-03" },
 ];
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const idx = (ym: string) => {
+  const [y, m] = ym.split("-").map(Number);
+  return y * 12 + m - 1;
+};
+
+export function period(r: Role, now = new Date()) {
+  const s = idx(r.start);
+  const e = r.end ? idx(r.end) : now.getFullYear() * 12 + now.getMonth();
+  const total = e - s + 1;
+  const y = Math.floor(total / 12), m = total % 12;
+  const fmt = (i: number) => `${MONTHS[i % 12]} ${Math.floor(i / 12)}`;
+  return {
+    range: `${fmt(s)} — ${r.end ? fmt(e) : "Present"}`,
+    duration: [y && `${y} yr${y > 1 ? "s" : ""}`, m && `${m} mo${m > 1 ? "s" : ""}`].filter(Boolean).join(" "),
+  };
+}
+
+export function yearsOfExperience(now = new Date()) {
+  const first = Math.min(...experience.map((r) => idx(r.start)));
+  return Math.floor((now.getFullYear() * 12 + now.getMonth() - first) / 12);
+}
