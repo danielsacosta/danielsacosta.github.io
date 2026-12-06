@@ -1,0 +1,77 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { site } from "../data/site";
+
+const subject = encodeURIComponent("Let's work together");
+const built = new Date().toISOString().slice(0, 10);
+const sha = (process.env.GITHUB_SHA ?? "local").slice(0, 7);
+---
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <SectionHead index="03" label="Contact" title="Have a hard problem? Let's make it reliable." />
+
+    <div class="grid contact">
+      <div class="section-rule contact-rule" data-reveal="rule"></div>
+      <p class="contact-note mono muted" data-reveal>Platform work, delivery pipelines and systems worth making more resilient.</p>
+      <div class="contact-main" data-reveal style="--d: 100ms">
+        <a class="email" href={`mailto:${site.email}?subject=${subject}`}>
+          <span class="nb">{site.email.split("@")[0]}</span><wbr /><span class="nb">@{site.email.split("@")[1]}</span>
+        </a>
+        <div class="actions mono">
+          <button type="button" data-copy={site.email}><span data-copy-label>Copy email</span></button>
+          <a href={`mailto:${site.email}?subject=${subject}`}>Write ↗</a>
+          <a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="wrap">
+    <div class="grid footer mono muted">
+      <span class="f-a">© {new Date().getFullYear()} {site.name}</span>
+      <span class="f-b">Astro · GitHub Actions → Pages</span>
+      <span class="f-c">Build {sha} · {built}</span>
+    </div>
+  </footer>
+</section>
+
+<style>
+  .contact { row-gap: 0; }
+  .contact-rule { grid-column: 1 / -1; margin-bottom: 28px; }
+  .contact-note { grid-column: 1 / span 3; max-width: 26ch; }
+  .contact-main { grid-column: 4 / -1; }
+  .email {
+    display: inline-block;
+    font-size: clamp(28px, 4.6vw, 68px);
+    font-weight: 500; letter-spacing: -0.045em; line-height: 1;
+    background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat;
+    padding-bottom: 10px;
+    transition: background-size 0.6s var(--ease), color 0.3s;
+  }
+  .nb { white-space: nowrap; }
+  .email:hover { background-size: 100% 2px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .actions a, .actions button {
+    display: inline-flex; align-items: center; height: 44px; padding: 0 18px;
+    border: 1px solid var(--line-2); color: var(--ink-2);
+    font: inherit; letter-spacing: inherit; text-transform: inherit;
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  }
+  .actions a:hover, .actions button:hover { border-color: var(--ink); color: var(--ink); }
+  .actions button.is-done { border-color: var(--accent); color: var(--accent); }
+
+  .footer { padding: 160px 0 40px; }
+  .f-a { grid-column: 1 / span 3; }
+  .f-b { grid-column: 4 / span 5; }
+  .f-c { grid-column: 9 / -1; text-align: right; }
+
+  @media (max-width: 900px) {
+    .contact-note, .contact-main { grid-column: 1 / -1; }
+    .contact-note { margin-bottom: 28px; }
+    .actions { margin-top: 28px; gap: 8px; }
+    .actions a, .actions button { padding: 0 14px; }
+    .footer { padding: 104px 0 28px; row-gap: 6px; }
+    .f-a, .f-b, .f-c { grid-column: 1 / -1; text-align: left; }
+  }
+</style>

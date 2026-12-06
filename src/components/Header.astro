@@ -1,0 +1,52 @@
+---
+import { site } from "../data/site";
+const links = [
+  { href: "#work", n: "01", label: "Work" },
+  { href: "#experience", n: "02", label: "Experience" },
+  { href: "#contact", n: "03", label: "Contact" },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="wrap grid header-inner">
+    <a class="brand" href="#top" aria-label={`${site.name}, back to top`}>
+      <span class="brand-block" aria-hidden="true"></span>
+      <span class="brand-name">{site.shortName}</span>
+    </a>
+    <nav class="header-nav" aria-label="Primary">
+      {links.map((l) => (
+        <a class="mono" href={l.href}><span class="muted">{l.n}</span>{l.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  .site-header.is-scrolled {
+    background: rgba(11, 11, 12, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: var(--line);
+  }
+  .header-inner { height: 64px; align-items: center; }
+  .brand { grid-column: 1 / span 3; display: inline-flex; align-items: center; gap: 12px; font-weight: 500; font-size: 15px; letter-spacing: -0.01em; }
+  .brand-block { width: 12px; height: 12px; background: var(--accent); }
+  .header-nav { grid-column: 8 / -1; display: flex; justify-content: flex-end; gap: 32px; }
+  .header-nav a { display: inline-flex; gap: 8px; color: var(--ink-2); transition: color 0.2s; }
+  .header-nav a:hover { color: var(--ink); }
+  @media (max-width: 900px) {
+    .header-inner { height: 56px; }
+    .brand { grid-column: 1 / span 2; }
+    .brand-name { font-size: 14px; }
+    .header-nav { grid-column: 3 / -1; gap: 16px; }
+    .header-nav a span { display: none; }
+  }
+  @media (max-width: 380px) {
+    .brand-name { display: none; }
+  }
+</style>

@@ -1,0 +1,126 @@
+---
+import { site } from "../data/site";
+const stages = ["Plan", "Code", "Build", "Test", "Deploy", "Observe"];
+---
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="grid hero-meta mono">
+      <span class="hero-meta-a muted" data-reveal style="--d: 0ms">Portfolio / {new Date().getFullYear()}</span>
+      <span class="hero-meta-b" data-reveal style="--d: 80ms">{site.role}</span>
+      <span class="hero-meta-c muted" data-reveal style="--d: 160ms"><span class="hide-sm">Based in </span>{site.location} · UTC−5</span>
+    </div>
+
+    <h1 class="hero-name" aria-label={site.name}>
+      <span class="line"><span data-reveal="line" style="--d: 120ms">Daniel</span></span>
+      <span class="line"><span data-reveal="line" style="--d: 220ms">Santiago<i class="hero-dot" aria-hidden="true"></i></span></span>
+    </h1>
+
+    <div class="grid hero-foot">
+      <p class="hero-lede" data-reveal style="--d: 420ms">
+        I design and run the delivery systems behind software — pipelines,
+        cloud infrastructure and observability — so teams can ship with confidence.
+      </p>
+      <div class="hero-links" data-reveal style="--d: 520ms">
+        <a class="link-row" href="#work"><span>Selected work</span><span class="mono">↓</span></a>
+        <a class="link-row" href={site.github} target="_blank" rel="noreferrer"><span>GitHub</span><span class="mono">↗</span></a>
+      </div>
+    </div>
+
+    <ol class="grid pipeline" data-pipeline aria-label="Delivery lifecycle">
+      {stages.map((s, i) => (
+        <li class="stage" style={`--i: ${i}`}>
+          <span class="stage-fill" aria-hidden="true"></span>
+          <span class="mono stage-n">{String(i + 1).padStart(2, "0")}</span>
+          <span class="mono stage-label">{s}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: 128px; }
+  .hero-meta { padding-bottom: 40px; }
+  .hero-meta-a { grid-column: 1 / span 3; }
+  .hero-meta-b { grid-column: 4 / span 4; }
+  .hero-meta-c { grid-column: 9 / -1; text-align: right; }
+
+  .hero-name {
+    display: block;
+    font-weight: 500;
+    font-size: clamp(64px, min(15.2vw, 21vh), 228px);
+    line-height: 0.84;
+    letter-spacing: -0.065em;
+    margin-left: -0.055em;
+  }
+  .line { display: block; overflow: hidden; padding-bottom: 0.24em; margin-bottom: -0.2em; }
+  .line > span { display: inline-block; }
+  .js .line > [data-reveal="line"] { opacity: 1; transform: translateY(105%); transition: transform 1.1s var(--ease); transition-delay: var(--d); }
+  .js .line > [data-reveal="line"].is-in { transform: none; }
+  .hero-dot {
+    display: inline-block; width: 0.16em; height: 0.16em; margin-left: 0.04em;
+    background: var(--accent); vertical-align: baseline;
+  }
+
+  .hero-foot { padding-top: 48px; align-items: end; }
+  .hero-lede {
+    grid-column: 1 / span 6;
+    font-size: clamp(20px, 1.9vw, 26px);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--ink-2);
+    max-width: 30ch;
+  }
+  .hero-links { grid-column: 9 / -1; display: grid; }
+  .link-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 0; border-top: 1px solid var(--line-2);
+    font-size: 15px; transition: color 0.2s, padding 0.3s var(--ease);
+  }
+  .link-row:last-child { border-bottom: 1px solid var(--line-2); }
+  .link-row:hover { color: var(--accent); padding-left: 8px; }
+
+  .pipeline { margin-top: 72px; row-gap: var(--gap); }
+  .stage {
+    grid-column: span 2;
+    position: relative;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    height: 88px; padding: 12px 14px;
+    background: var(--block);
+    border-top: 1px solid var(--line-2);
+  }
+  .stage-fill {
+    position: absolute; left: 0; top: -1px; height: 2px; width: 100%;
+    background: var(--accent); transform: scaleX(0); transform-origin: left;
+  }
+  .stage-n { position: absolute; top: 12px; left: 14px; color: var(--muted); }
+  .stage-label { color: var(--ink-2); }
+  .js .stage { opacity: 0; transform: translateY(12px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); transition-delay: calc(700ms + var(--i) * 70ms); }
+  .pipeline.is-in .stage { opacity: 1; transform: none; }
+  .pipeline.is-in .stage-fill { transform: scaleX(1); transition: transform 0.5s var(--ease); transition-delay: calc(1250ms + var(--i) * 260ms); }
+  .stage:last-child::after {
+    content: ""; position: absolute; right: 14px; top: 14px;
+    width: 6px; height: 6px; background: var(--accent);
+    opacity: 0;
+  }
+  .pipeline.is-in .stage:last-child::after { animation: live 1.6s steps(1) 3s infinite; }
+  @keyframes live { 0% { opacity: 1; } 50% { opacity: 0; } }
+
+  @media (max-width: 900px) {
+    .hero { padding-top: 104px; }
+    .hero-meta { padding-bottom: 28px; row-gap: 4px; }
+    .hero-meta-a { grid-column: 1 / span 2; }
+    .hero-meta-b { display: none; }
+    .hero-meta-c { grid-column: 3 / -1; white-space: nowrap; }
+    .hero-name { font-size: clamp(64px, 23.5vw, 200px); }
+    .hero-foot { padding-top: 36px; row-gap: 36px; }
+    .hero-lede, .hero-links { grid-column: 1 / -1; }
+    .pipeline { margin-top: 64px; }
+    .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 8px; column-gap: 8px; }
+    .stage { grid-column: auto; height: 60px; padding: 10px; }
+    .stage-n { top: 10px; left: 10px; }
+    .stage:last-child::after { right: 10px; top: 12px; }
+    .hide-sm { display: none; }
+  }
+</style>

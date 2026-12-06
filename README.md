@@ -1,52 +1,40 @@
-# Daniel Santiago — DevOps & Platform Engineering
+# Daniel Santiago Acosta — Portfolio
 
-Personal portfolio for Daniel Santiago Acosta, built around real systems from the latest public GitHub work: delivery pipelines, cloud architecture, event-driven systems, observability and security-minded operations.
+DevOps & platform engineering portfolio. Static site built with **Astro**, deployed to **GitHub Pages** with GitHub Actions.
 
-## Stack
+Live: https://danielsacosta.github.io/portfolio/
 
-- React 19 + TypeScript
-- Vite 8 for a static client-side application
-- Bun 1.3.14 for dependency management and scripts
-- Anime.js 4 for the interactive portfolio sections
-- CSS-driven visual system with responsive layouts and reduced-motion support
+## Design
 
-## Frontend architecture
+- Dark only. One accent (`#ff4d00`), hairline 12-column grid (4 on mobile).
+- Type: Switzer (Fontshare, ITF Free Font License) + IBM Plex Mono for labels.
+- Each project renders its architecture as a block diagram that assembles on scroll,
+  with a packet travelling through the system. Experience is a Gantt chart.
+- Motion respects `prefers-reduced-motion`; content is readable without JavaScript.
 
-The frontend follows Feature-Sliced Design and is bootstrapped directly by Vite:
+## Structure
 
-- `index.html` and `src/main.tsx` — Vite document shell and React entrypoint.
-- `src/shared/` — site configuration and cross-cutting utilities.
-- `src/entities/` — portfolio domain data such as projects and runtime nodes.
-- `src/features/` — stateful user interactions and animation behavior.
-- `src/widgets/` — composed sections such as the hero, project explorer and contact channel.
-- `src/pages-layer/` — page composition.
+```
+src/
+  data/        site.ts (profile + experience), projects.ts (projects + diagrams)
+  components/  Header, Hero, Work, Diagram, Experience, Contact, SectionHead
+  layouts/     Base.astro
+  scripts/     motion.ts (reveal on scroll, diagram packets, copy email)
+  styles/      global.css (tokens, grid, reveal)
+```
 
-Dependencies flow downward from page composition to widgets, features/entities and shared code; slices do not import from higher layers.
+To add a project, append it to `src/data/projects.ts`. Diagram nodes sit on an
+8 × 5 grid (`col` 0/3/6, `row` 0–4) and edges are routed automatically.
 
-## Local development
+## Develop
 
 ```bash
 bun install
-bun run dev
+bun run dev        # http://localhost:4321/portfolio/
+bun run test       # build + checks
 ```
 
-The local site runs at `http://localhost:5173`.
+## Deploy
 
-## Validation
-
-```bash
-bun run build
-bun test
-bun run lint
-```
-
-## Content source
-
-The portfolio maps five public repositories from
-[danielsacosta](https://github.com/danielsacosta):
-
-- BrewRelay — React/Vite, Go, Kafka, Debezium, Terraform and AWS
-- Morphix — React/Vite, FastAPI, Step Functions, SQS, ECS and AWS
-- KabanQ — React/Vite, Bun, FastAPI, PostgreSQL and AWS CDK
-- RifaApp — React/Vite, FastAPI/Lambda, Terraform, Terragrunt and Sqitch
-- MediCore — FastAPI, PostgreSQL, Kubernetes, Kustomize, Traefik and Grafana
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and
+publishes `dist/` to GitHub Pages. One-time setup: **Settings → Pages → Source: GitHub Actions**.

@@ -1,0 +1,98 @@
+---
+import SectionHead from "./SectionHead.astro";
+import { experience, period, toMonthIndex, nowMonthIndex } from "../data/site";
+
+const now = new Date();
+const firstYear = Math.min(...experience.map((r) => Number(r.start.slice(0, 4))));
+const lastYear = now.getFullYear() + 1;
+const axisStart = firstYear * 12;
+const axisEnd = lastYear * 12;
+const span = axisEnd - axisStart;
+const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i);
+const pct = (m: number) => ((m - axisStart) / span) * 100;
+
+const rows = experience.map((r, i) => {
+  const s = toMonthIndex(r.start);
+  const e = r.end ? toMonthIndex(r.end) + 1 : nowMonthIndex(now) + 1;
+  return { ...r, ...period(r, now), left: pct(s), width: pct(e) - pct(s), current: !r.end, i };
+});
+---
+
+<section class="section" id="experience">
+  <div class="wrap">
+    <SectionHead index="02" label="Experience" title="Four roles, one direction: toward the platform." />
+
+    <div class="gantt" data-gantt>
+      <div class="grid axis mono muted" aria-hidden="true">
+        <div class="axis-track">
+          {years.map((y) => (
+            <span class="tick" style={`left: ${pct(y * 12)}%`}>{y < lastYear ? y : ""}</span>
+          ))}
+        </div>
+      </div>
+
+      <ol>
+        {rows.map((r) => (
+          <li class="grid row" style={`--i: ${r.i}`}>
+            <div class="row-label">
+              <h3>{r.role}</h3>
+              <p>{r.company}{r.type && <span class="muted"> · {r.type}</span>}</p>
+            </div>
+            <div class="row-track">
+              {years.map((y) => <i class="vline" style={`left: ${pct(y * 12)}%`} aria-hidden="true" />)}
+              <span
+                class:list={["bar", { current: r.current }]}
+                style={`left: ${r.left}%; width: ${r.width}%`}
+                aria-hidden="true"
+              />
+            </div>
+            <div class="row-meta mono">
+              <span>{r.range}</span>
+              <span class="muted">{r.duration}{r.location && ` · ${r.location}`}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gantt { border-top: 1px solid var(--line-2); }
+  .axis { height: 44px; align-items: center; }
+  .axis-track, .row-track { grid-column: 4 / span 6; position: relative; height: 100%; }
+  .tick { position: absolute; top: 50%; transform: translateY(-50%); padding-left: 8px; }
+  .tick::before { content: ""; position: absolute; left: 0; top: -14px; bottom: -14px; width: 1px; background: var(--line-2); }
+
+  .row { padding: 22px 0; border-top: 1px solid var(--line); align-items: center; }
+  .row:last-child { border-bottom: 1px solid var(--line-2); }
+  .row-label { grid-column: 1 / span 3; }
+  .row-label h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; }
+  .row-label p { margin-top: 4px; font-size: 14px; color: var(--ink-2); }
+  .row-track { height: 28px; }
+  .vline { position: absolute; top: -22px; bottom: -22px; width: 1px; background: var(--line); }
+  .bar {
+    position: absolute; top: 0; height: 100%;
+    background: #2a2a2f;
+    transform-origin: left; transform: scaleX(0);
+    transition: transform 1s var(--ease); transition-delay: calc(200ms + var(--i) * 120ms);
+  }
+  .bar.current { background: var(--ink); }
+  .bar.current::after {
+    content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 3px; background: var(--accent);
+  }
+  html:not(.js) .bar, .gantt.is-in .bar { transform: scaleX(1); }
+  .row-meta { grid-column: 10 / -1; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+
+  @media (max-width: 900px) {
+    .axis { height: 36px; }
+    .axis-track, .row-track { grid-column: 1 / -1; }
+    .row { row-gap: 14px; padding: 20px 0; }
+    .row-label { grid-column: 1 / -1; }
+    .row-meta { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: baseline; text-align: left; grid-row: 3; }
+    .row-track { height: 20px; }
+    .vline { top: -6px; bottom: -6px; }
+    .tick::before { top: -10px; bottom: -10px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bar { transform: none; } }
+</style>
