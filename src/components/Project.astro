@@ -33,7 +33,7 @@ import detail from "../assets/bloqui/4-detalle.webp";
 
 <style>
   /* --p goes from 0 to 1 while the section is pinned. */
-  .project { height: 320vh; }
+  .project { height: 230vh; }
   .sticky {
     position: sticky; top: 0; height: 100svh; overflow: hidden;
     display: grid; grid-template-rows: auto 1fr;
@@ -57,7 +57,7 @@ import detail from "../assets/bloqui/4-detalle.webp";
   .summary span { display: block; color: var(--muted); }
   .actions {
     display: flex; justify-content: center; gap: 12px; margin-top: 32px;
-    --ap: clamp(0, calc((var(--p, 0) - 0.4) * 5), 1);
+    --ap: clamp(0, calc((var(--p, 0) - 0.55) * 4), 1);
     opacity: var(--ap);
     transform: translateY(calc((1 - var(--ap)) * 20px));
     pointer-events: var(--pe, none);
@@ -75,33 +75,36 @@ import detail from "../assets/bloqui/4-detalle.webp";
     border-radius: clamp(26px, 3.2vw, 46px);
     overflow: hidden;
     background: #f3f3f3;
-    box-shadow: 0 0 0 clamp(5px, 0.6vw, 8px) #1c1c1c, 0 40px 120px -30px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 0 0 clamp(5px, 0.6vw, 8px) #1c1c1c;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
   }
   .phone :global(img) { width: 100%; height: 100%; object-fit: cover; }
 
   .center {
     position: relative; z-index: 2;
-    --rise: clamp(0, calc(var(--p, 0) * 2.4), 1);
-    transform: translateY(calc((1 - var(--rise)) * 30vh)) scale(calc(0.9 + var(--rise) * 0.1));
+    --rise: clamp(0, calc(var(--p, 0) * 2), 1);
+    transform: translate3d(0, calc((1 - var(--rise)) * 30vh), 0);
   }
   .side {
     position: absolute; top: clamp(32px, 5vh, 56px); left: 50%;
     width: clamp(160px, min(18vw, 31vh), 270px);
     margin-top: clamp(30px, 4vh, 56px);
-    --spread: clamp(0, calc((var(--p, 0) - 0.22) * 3), 1);
+    --spread: clamp(0, calc((var(--p, 0) - 0.25) * 2), 1);
     opacity: var(--spread);
   }
-  .left  { transform: translateX(calc(-50% - var(--spread) * 118%)) scale(calc(0.86 + var(--spread) * 0.06)); }
-  .right { transform: translateX(calc(-50% + var(--spread) * 118%)) scale(calc(0.86 + var(--spread) * 0.06)); }
+  .left  { transform: translate3d(calc(-50% - var(--spread) * 112%), 0, 0); }
+  .right { transform: translate3d(calc(-50% + var(--spread) * 112%), 0, 0); }
 
   @media (max-width: 600px) {
-    .project { height: 280vh; }
+    .project { height: 210vh; }
     .name { font-size: 22vw; }
     .summary { font-size: 22px; }
     .actions { flex-wrap: wrap; padding-inline: var(--pad); }
     .actions .button { flex: 1; }
-    .left  { transform: translateX(calc(-50% - var(--spread) * 82%)) scale(0.86); }
-    .right { transform: translateX(calc(-50% + var(--spread) * 82%)) scale(0.86); }
+    .side { width: calc(clamp(180px, min(21vw, 36vh), 310px) * 0.88); }
+    .left  { transform: translate3d(calc(-50% - var(--spread) * 82%), 0, 0); }
+    .right { transform: translate3d(calc(-50% + var(--spread) * 82%), 0, 0); }
   }
 
   html:not(.js) .copy, html:not(.js) .actions, html:not(.js) .side { opacity: 1; pointer-events: auto; }
@@ -112,7 +115,7 @@ import detail from "../assets/bloqui/4-detalle.webp";
     .sticky { position: static; height: auto; padding-block: 140px; }
     .copy, .actions, .side { opacity: 1 !important; transform: none; pointer-events: auto; }
     .center { transform: none; }
-    .left  { transform: translateX(calc(-50% - 118%)) scale(0.92); }
-    .right { transform: translateX(calc(-50% + 118%)) scale(0.92); }
+    .left  { transform: translateX(calc(-50% - 112%)); }
+    .right { transform: translateX(calc(-50% + 112%)); }
   }
 </style>

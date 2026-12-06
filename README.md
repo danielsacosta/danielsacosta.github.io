@@ -1,4 +1,4 @@
-# Daniel Santiago Acosta
+# Santiago Acosta
 
 DevOps & Platform Engineer — [danielsacosta.github.io/portfolio](https://danielsacosta.github.io/portfolio/)
 

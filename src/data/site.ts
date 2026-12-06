@@ -1,10 +1,11 @@
 export const site = {
-  name: "Daniel Santiago Acosta",
-  shortName: "Daniel Santiago",
+  name: "Santiago Acosta",
+  fullName: "Daniel Santiago Acosta",
+  shortName: "Santiago Acosta",
   role: "DevOps Engineer",
   email: "santiagoacosta1013@gmail.com",
   github: "https://github.com/danielsacosta",
-  title: "Daniel Santiago Acosta — DevOps Engineer",
+  title: "Santiago Acosta — DevOps Engineer",
   description:
     "DevOps engineer with four years of software experience: cloud infrastructure on AWS with Terraform, delivery with Docker and GitHub Actions, and observability with Grafana.",
 } as const;

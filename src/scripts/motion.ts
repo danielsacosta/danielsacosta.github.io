@@ -35,7 +35,7 @@ function update() {
       words.forEach((w, i) => w.classList.toggle("on", i < lit));
     }
   }
-  if (project) project.style.setProperty("--pe", progress(project) > 0.45 ? "auto" : "none");
+  if (project) project.style.setProperty("--pe", progress(project) > 0.6 ? "auto" : "none");
 }
 
 function onScroll() {
