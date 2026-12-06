@@ -1,0 +1,118 @@
+---
+import { Image } from "astro:assets";
+import { project } from "../data/site";
+import home from "../assets/bloqui/2-inicio.webp";
+import history from "../assets/bloqui/3-historial.webp";
+import detail from "../assets/bloqui/4-detalle.webp";
+---
+
+<section class="project" id="work" data-scene="project">
+  <div class="sticky">
+    <div class="wrap copy">
+      <h2 class="name">{project.name}</h2>
+      <p class="summary">{project.summary}<span>{project.detail}</span></p>
+      <div class="actions">
+        <a class="button solid" href={project.site} target="_blank" rel="noreferrer">Visit site</a>
+        <a class="button" href={project.repo} target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </div>
+
+    <div class="stage" aria-hidden="true">
+      <figure class="phone side left">
+        <Image src={history} alt="" widths={[320, 640]} sizes="(max-width: 600px) 170px, 300px" />
+      </figure>
+      <figure class="phone center">
+        <Image src={home} alt="" widths={[320, 640]} sizes="(max-width: 600px) 190px, 330px" loading="eager" />
+      </figure>
+      <figure class="phone side right">
+        <Image src={detail} alt="" widths={[320, 640]} sizes="(max-width: 600px) 170px, 300px" />
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* --p goes from 0 to 1 while the section is pinned. */
+  .project { height: 320vh; }
+  .sticky {
+    position: sticky; top: 0; height: 100svh; overflow: hidden;
+    display: grid; grid-template-rows: auto 1fr;
+    padding-top: clamp(88px, 12vh, 128px);
+  }
+
+  .copy {
+    text-align: center;
+    --cp: clamp(0, calc((var(--p, 0) - 0.02) * 6), 1);
+    opacity: var(--cp);
+    transform: translateY(calc((1 - var(--cp)) * 40px));
+  }
+  .name {
+    font-size: clamp(64px, 10vw, 150px);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+  }
+  .summary {
+    margin: 20px auto 0;
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+  .summary span { display: block; color: var(--muted); }
+  .actions {
+    display: flex; justify-content: center; gap: 12px; margin-top: 32px;
+    --ap: clamp(0, calc((var(--p, 0) - 0.55) * 5), 1);
+    opacity: var(--ap);
+    transform: translateY(calc((1 - var(--ap)) * 20px));
+    pointer-events: var(--pe, none);
+  }
+
+  .stage {
+    position: relative;
+    display: flex; justify-content: center; align-items: flex-start;
+    padding-top: clamp(32px, 5vh, 56px);
+  }
+  .phone {
+    margin: 0;
+    width: clamp(180px, min(21vw, 36vh), 310px);
+    aspect-ratio: 780 / 1688;
+    border-radius: clamp(26px, 3.2vw, 46px);
+    overflow: hidden;
+    background: #f3f3f3;
+    box-shadow: 0 0 0 clamp(5px, 0.6vw, 8px) #1c1c1c, 0 40px 120px -30px rgba(0, 0, 0, 0.9);
+  }
+  .phone :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  .center {
+    position: relative; z-index: 2;
+    --rise: clamp(0, calc(var(--p, 0) * 2.2), 1);
+    transform: translateY(calc((1 - var(--rise)) * 55vh)) scale(calc(0.9 + var(--rise) * 0.1));
+  }
+  .side {
+    position: absolute; top: clamp(32px, 5vh, 56px); left: 50%;
+    width: clamp(160px, min(18vw, 31vh), 270px);
+    margin-top: clamp(30px, 4vh, 56px);
+    --spread: clamp(0, calc((var(--p, 0) - 0.3) * 3), 1);
+    opacity: var(--spread);
+  }
+  .left  { transform: translateX(calc(-50% - var(--spread) * 118%)) scale(calc(0.86 + var(--spread) * 0.06)); }
+  .right { transform: translateX(calc(-50% + var(--spread) * 118%)) scale(calc(0.86 + var(--spread) * 0.06)); }
+
+  @media (max-width: 600px) {
+    .project { height: 280vh; }
+    .actions { flex-wrap: wrap; }
+    .left  { transform: translateX(calc(-50% - var(--spread) * 82%)) scale(0.86); }
+    .right { transform: translateX(calc(-50% + var(--spread) * 82%)) scale(0.86); }
+  }
+
+  html:not(.js) .copy, html:not(.js) .actions, html:not(.js) .side { opacity: 1; pointer-events: auto; }
+  html:not(.js) .center { transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project { height: auto; }
+    .sticky { position: static; height: auto; padding-block: 140px; }
+    .copy, .actions, .side { opacity: 1 !important; transform: none; pointer-events: auto; }
+    .center { transform: none; }
+    .left  { transform: translateX(calc(-50% - 118%)) scale(0.92); }
+    .right { transform: translateX(calc(-50% + 118%)) scale(0.92); }
+  }
+</style>

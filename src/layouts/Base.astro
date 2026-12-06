@@ -1,6 +1,4 @@
 ---
-import "@fontsource/ibm-plex-mono/latin-400.css";
-import "@fontsource/ibm-plex-mono/latin-500.css";
 import "../styles/global.css";
 import { site } from "../data/site";
 
@@ -14,7 +12,7 @@ const ogImage = new URL(`${base}/og.png`, Astro.site).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="theme-color" content="#0a0a0a" />
     <title>{site.title}</title>
     <meta name="description" content={site.description} />
     <link rel="canonical" href={canonical} />
@@ -28,11 +26,6 @@ const ogImage = new URL(`${base}/og.png`, Astro.site).href;
     <script is:inline>document.documentElement.classList.add("js");</script>
   </head>
   <body>
-    <div class="guides" aria-hidden="true">
-      <div class="wrap grid">
-        {Array.from({ length: 12 }, () => <span />)}
-      </div>
-    </div>
     <slot />
     <script src="../scripts/motion.ts"></script>
   </body>

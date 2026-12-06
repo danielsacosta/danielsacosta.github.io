@@ -1,42 +1,69 @@
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v: number, min = 0, max = 1) => Math.min(max, Math.max(min, v));
 
-// Header background once the page scrolls.
+// Header background after leaving the top.
 const header = document.querySelector<HTMLElement>("[data-header]");
-const onScroll = () => header?.classList.toggle("is-scrolled", window.scrollY > 8);
-onScroll();
-window.addEventListener("scroll", onScroll, { passive: true });
 
-// Reveal-on-scroll for text, rules, diagrams, the pipeline and the gantt.
-const targets = document.querySelectorAll<HTMLElement>(
-  "[data-reveal], [data-diagram], [data-pipeline], [data-gantt]",
-);
+// Scroll-linked scenes.
+const hero = document.querySelector<HTMLElement>("[data-hero]");
+const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-scene]"));
+const words = Array.from(document.querySelectorAll<HTMLElement>(".words span"));
+const project = document.querySelector<HTMLElement>('[data-scene="project"]');
 
-const startPacket = (el: HTMLElement) => {
+function progress(el: HTMLElement) {
+  const r = el.getBoundingClientRect();
+  const travel = r.height - window.innerHeight;
+  return travel > 0 ? clamp(-r.top / travel) : r.top < 0 ? 1 : 0;
+}
+
+let ticking = false;
+function update() {
+  ticking = false;
+  const y = window.scrollY;
+  header?.classList.toggle("is-scrolled", y > 8);
   if (reduced) return;
-  const motion = el.querySelector<SVGAnimateMotionElement>("animateMotion");
-  const delay = parseInt(getComputedStyle(el).getPropertyValue("--core-delay"), 10) || 0;
-  window.setTimeout(() => {
-    el.classList.add("is-live");
-    motion?.beginElement();
-  }, delay + 500);
-};
 
-if (!("IntersectionObserver" in window)) {
-  targets.forEach((el) => el.classList.add("is-in"));
+  if (hero) hero.style.setProperty("--hp", clamp(y / window.innerHeight).toFixed(4));
+
+  for (const scene of scenes) {
+    const p = progress(scene);
+    scene.style.setProperty("--p", p.toFixed(4));
+
+    if (scene.dataset.scene === "statement") {
+      // Words light up across the middle 70% of the pinned range.
+      const lit = clamp((p - 0.1) / 0.7) * words.length;
+      words.forEach((w, i) => w.classList.toggle("on", i < lit));
+    }
+  }
+  if (project) project.style.setProperty("--pe", progress(project) > 0.6 ? "auto" : "none");
+}
+
+function onScroll() {
+  if (!ticking) {
+    ticking = true;
+    requestAnimationFrame(update);
+  }
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", onScroll);
+update();
+
+// Fade-in elements as they enter.
+const revealables = document.querySelectorAll<HTMLElement>("[data-reveal]");
+if (reduced || !("IntersectionObserver" in window)) {
+  revealables.forEach((el) => el.classList.add("is-in"));
 } else {
   const io = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const el = entry.target as HTMLElement;
-        el.classList.add("is-in");
-        if (el.hasAttribute("data-diagram")) startPacket(el);
-        io.unobserve(el);
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
       }
     },
-    { threshold: 0.2, rootMargin: "0px 0px -8% 0px" },
+    { threshold: 0.15, rootMargin: "0px 0px -6% 0px" },
   );
-  targets.forEach((el) => io.observe(el));
+  revealables.forEach((el) => io.observe(el));
 }
 
 // Copy email.
@@ -45,12 +72,12 @@ document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
   btn.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(btn.dataset.copy ?? "");
-      if (label) label.textContent = "Copied";
-      btn.classList.add("is-done");
     } catch {
       window.location.href = `mailto:${btn.dataset.copy}`;
       return;
     }
+    if (label) label.textContent = "Copied";
+    btn.classList.add("is-done");
     window.setTimeout(() => {
       if (label) label.textContent = "Copy email";
       btn.classList.remove("is-done");

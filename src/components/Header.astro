@@ -1,52 +1,34 @@
 ---
 import { site } from "../data/site";
-const links = [
-  { href: "#work", n: "01", label: "Work" },
-  { href: "#experience", n: "02", label: "Experience" },
-  { href: "#contact", n: "03", label: "Contact" },
-];
 ---
 
-<header class="site-header" data-header>
-  <div class="wrap grid header-inner">
-    <a class="brand" href="#top" aria-label={`${site.name}, back to top`}>
-      <span class="brand-block" aria-hidden="true"></span>
-      <span class="brand-name">{site.shortName}</span>
-    </a>
-    <nav class="header-nav" aria-label="Primary">
-      {links.map((l) => (
-        <a class="mono" href={l.href}><span class="muted">{l.n}</span>{l.label}</a>
-      ))}
+<header class="header" data-header>
+  <div class="wrap inner">
+    <a href="#top" class="name">{site.shortName}</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
 <style>
-  .site-header {
+  .header {
     position: fixed; top: 0; left: 0; right: 0; z-index: 10;
-    transition: background-color 0.4s var(--ease), border-color 0.4s var(--ease);
-    border-bottom: 1px solid transparent;
+    transition: background-color 0.5s var(--ease), backdrop-filter 0.5s var(--ease);
   }
-  .site-header.is-scrolled {
-    background: rgba(11, 11, 12, 0.94);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom-color: var(--line);
+  .header.is-scrolled {
+    background: rgba(10, 10, 10, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
   }
-  .header-inner { height: 64px; align-items: center; }
-  .brand { grid-column: 1 / span 3; display: inline-flex; align-items: center; gap: 12px; font-weight: 500; font-size: 15px; letter-spacing: -0.01em; }
-  .brand-block { width: 12px; height: 12px; background: var(--accent); }
-  .header-nav { grid-column: 8 / -1; display: flex; justify-content: flex-end; gap: 32px; }
-  .header-nav a { display: inline-flex; gap: 8px; color: var(--ink-2); transition: color 0.2s; }
-  .header-nav a:hover { color: var(--ink); }
-  @media (max-width: 900px) {
-    .header-inner { height: 56px; }
-    .brand { grid-column: 1 / span 2; }
-    .brand-name { font-size: 14px; }
-    .header-nav { grid-column: 3 / -1; gap: 16px; }
-    .header-nav a span { display: none; }
-  }
-  @media (max-width: 380px) {
-    .brand-name { display: none; }
+  .inner { height: 72px; display: flex; align-items: center; justify-content: space-between; }
+  .name { font-size: 17px; font-weight: 500; }
+  nav { display: flex; gap: 32px; }
+  nav a { font-size: 17px; color: var(--muted); transition: color 0.3s var(--ease); }
+  nav a:hover { color: var(--ink); }
+  @media (max-width: 600px) {
+    .inner { height: 64px; }
+    nav { gap: 24px; }
   }
 </style>
