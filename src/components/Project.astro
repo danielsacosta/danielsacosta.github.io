@@ -9,6 +9,7 @@ import detail from "../assets/bloqui/4-detalle.webp";
 <section class="project" id="work" data-scene="project">
   <div class="sticky">
     <div class="wrap copy">
+      <p class="kicker">Selected project</p>
       <h2 class="name">{project.name}</h2>
       <p class="summary">{project.summary}<span>{project.detail}</span></p>
       <div class="actions">
@@ -42,6 +43,12 @@ import detail from "../assets/bloqui/4-detalle.webp";
 
   .copy {
     text-align: center;
+  }
+  .kicker {
+    font-size: clamp(20px, 1.8vw, 24px);
+    letter-spacing: -0.015em;
+    color: var(--muted);
+    margin-bottom: clamp(8px, 1.2vw, 16px);
   }
   .name {
     font-size: clamp(64px, 10vw, 150px);

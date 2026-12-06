@@ -2,24 +2,28 @@ export const site = {
   name: "Santiago Acosta",
   fullName: "Daniel Santiago Acosta",
   shortName: "Santiago Acosta",
-  role: "DevOps Engineer",
+  role: "DevOps Engineer and software developer",
   email: "santiagoacosta1013@gmail.com",
   github: "https://github.com/danielsacosta",
-  title: "Santiago Acosta — DevOps Engineer",
+  title: "Santiago Acosta — DevOps Engineer & Software Developer",
   description:
-    "DevOps engineer with four years of software experience: cloud infrastructure on AWS with Terraform, delivery with Docker and GitHub Actions, and observability with Grafana.",
+    "DevOps engineer and software developer: cloud infrastructure on AWS with Terraform, delivery with Docker and GitHub Actions, observability with Grafana, plus web, full-stack and mobile development.",
 } as const;
 
 export const statement =
-  "I build cloud infrastructure on AWS with Terraform, ship with Docker and GitHub Actions, and keep systems observable with Grafana. Right now, I'm going deeper into Kubernetes.";
+  "I build cloud infrastructure on AWS with Terraform, ship with Docker and GitHub Actions, and keep systems observable with Grafana. Before DevOps, I built web, full-stack and mobile apps — and I still do.";
 
-export const skills = [
-  { name: "AWS", area: "Cloud infrastructure" },
-  { name: "GitHub Actions", area: "CI/CD pipelines" },
-  { name: "Terraform", area: "Infrastructure as code" },
-  { name: "Docker", area: "Containers" },
-  { name: "Grafana", area: "Monitoring and dashboards" },
-  { name: "Kubernetes", area: "Container orchestration — learning" },
+export const skillGroups = [
+  {
+    title: "Infrastructure",
+    items: ["AWS", "Terraform", "Docker", "GitHub Actions", "Grafana", "Kubernetes"],
+    note: { Kubernetes: "learning" } as Record<string, string>,
+  },
+  {
+    title: "Software development",
+    items: ["Frontend", "Full-stack", "Mobile", "Kotlin", "Jetpack Compose"],
+    note: {} as Record<string, string>,
+  },
 ];
 
 export const project = {
