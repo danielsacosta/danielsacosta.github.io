@@ -1,16 +1,25 @@
 ---
 import { Image } from "astro:assets";
-import { project } from "../data/site";
-import home from "../assets/bloqui/2-inicio.webp";
-import history from "../assets/bloqui/3-historial.webp";
-import detail from "../assets/bloqui/4-detalle.webp";
+import type { ImageMetadata } from "astro";
+import type { Project } from "../data/site";
+
+interface Props {
+  project: Project;
+  /** Left, centre, right. */
+  screens: [ImageMetadata, ImageMetadata, ImageMetadata];
+}
+
+const { project, screens } = Astro.props;
+const [left, center, right] = screens;
+const first = project.id === "work";
+const ratio = `--sw: ${center.width}; --sh: ${center.height};`;
 ---
 
-<section class="project" id="work" data-scene="project">
+<section class="project" id={project.id} data-scene="project" style={ratio}>
   <div class="sticky">
     <div class="wrap copy">
       <p class="kicker">Selected project</p>
-      <h2 class="name">{project.name}</h2>
+      <h2 class:list={["name", { long: project.name.length > 6 }]}>{project.name}</h2>
       <p class="summary">{project.summary}<span>{project.detail}</span></p>
       <div class="actions">
         <a class="button solid" href={project.site} target="_blank" rel="noreferrer">Visit site</a>
@@ -20,13 +29,13 @@ import detail from "../assets/bloqui/4-detalle.webp";
 
     <div class="stage" aria-hidden="true">
       <figure class="phone side left">
-        <Image src={history} alt="" widths={[320, 640]} sizes="(max-width: 600px) 170px, 300px" />
+        <Image src={left} alt="" widths={[320, 640]} sizes="(max-width: 600px) 170px, 300px" />
       </figure>
       <figure class="phone center">
-        <Image src={home} alt="" widths={[320, 640]} sizes="(max-width: 600px) 190px, 330px" loading="eager" />
+        <Image src={center} alt="" widths={[320, 640]} sizes="(max-width: 600px) 190px, 330px" loading={first ? "eager" : "lazy"} />
       </figure>
       <figure class="phone side right">
-        <Image src={detail} alt="" widths={[320, 640]} sizes="(max-width: 600px) 170px, 300px" />
+        <Image src={right} alt="" widths={[320, 640]} sizes="(max-width: 600px) 170px, 300px" />
       </figure>
     </div>
   </div>
@@ -79,9 +88,9 @@ import detail from "../assets/bloqui/4-detalle.webp";
   .phone {
     position: absolute; left: 50%; top: var(--gap); margin: 0;
     /* Height fits the stage (minus ring + bottom gap); width keeps three phones inside it. */
-    --h: min(100cqh - var(--gap) * 2 - var(--ring) * 2, 100cqw / 2.6 * 1688 / 780, 660px);
+    --h: min(100cqh - var(--gap) * 2 - var(--ring) * 2, 100cqw / 2.6 * var(--sh) / var(--sw), 660px);
     height: var(--h); width: auto;
-    aspect-ratio: 780 / 1688;
+    aspect-ratio: var(--sw) / var(--sh);
     border-radius: calc(var(--h) * 0.075);
     overflow: hidden;
     background: #f3f3f3;
@@ -118,10 +127,11 @@ import detail from "../assets/bloqui/4-detalle.webp";
       padding-inline: clamp(24px, 5vw, 64px);
     }
     .copy { text-align: left; align-self: center; padding: 0; }
+    .name.long { font-size: clamp(56px, 6.8vw, 104px); }
     .summary { margin-left: 0; font-size: clamp(22px, 2vw, 28px); }
     .actions { justify-content: flex-start; }
     .stage { --gap: 0px; }
-    .phone { top: 50%; --h: min(100cqh - var(--ring) * 2, 100cqw / 2.6 * 1688 / 780, 660px); }
+    .phone { top: 50%; --h: min(100cqh - var(--ring) * 2, 100cqw / 2.6 * var(--sh) / var(--sw), 660px); }
     .center { transform: translate3d(-50%, calc(-50% + (1 - var(--rise)) * 30vh), 0); }
     .side { top: 50%; }
     .left  { transform: translate3d(calc(-50% - var(--spread) * var(--off)), -50%, 0); }
@@ -136,7 +146,7 @@ import detail from "../assets/bloqui/4-detalle.webp";
     .actions { flex-wrap: wrap; padding-inline: var(--pad); margin-top: 22px; }
     .actions .button { flex: 1; }
     .stage { --gap: 24px; }
-    .phone { --h: min(100cqh - var(--gap) * 2 - var(--ring) * 2, 54vw * 1688 / 780); }
+    .phone { --h: min(100cqh - var(--gap) * 2 - var(--ring) * 2, 54vw * var(--sh) / var(--sw)); }
     .side { --h2: calc(var(--h) * 0.8); }
   }
 

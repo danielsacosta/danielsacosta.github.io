@@ -8,7 +8,7 @@ const header = document.querySelector<HTMLElement>("[data-header]");
 const hero = document.querySelector<HTMLElement>("[data-hero]");
 const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-scene]"));
 const words = Array.from(document.querySelectorAll<HTMLElement>(".words span"));
-const project = document.querySelector<HTMLElement>('[data-scene="project"]');
+const projects = Array.from(document.querySelectorAll<HTMLElement>('[data-scene="project"]'));
 
 function progress(el: HTMLElement) {
   const r = el.getBoundingClientRect();
@@ -35,7 +35,7 @@ function update() {
       words.forEach((w, i) => w.classList.toggle("on", i < lit));
     }
   }
-  if (project) project.style.setProperty("--pe", progress(project) > 0.6 ? "auto" : "none");
+  for (const project of projects) project.style.setProperty("--pe", progress(project) > 0.6 ? "auto" : "none");
 }
 
 function onScroll() {

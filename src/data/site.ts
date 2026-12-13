@@ -26,13 +26,34 @@ export const skillGroups = [
   },
 ];
 
-export const project = {
-  name: "bloqui",
-  summary: "A spam call blocker for Android.",
-  detail: "Free, no account, no tracking.",
-  site: "https://bloqui.github.io/",
-  repo: "https://github.com/bloqui/bloqui.github.io",
+export type Project = {
+  id: string;
+  name: string;
+  summary: string;
+  detail: string;
+  site: string;
+  repo: string;
 };
+
+/** Shown in this order. */
+export const projects: Project[] = [
+  {
+    id: "work",
+    name: "bloqui",
+    summary: "A spam call blocker for Android.",
+    detail: "Free, no account, no tracking.",
+    site: "https://bloqui.github.io/",
+    repo: "https://github.com/bloqui/bloqui.github.io",
+  },
+  {
+    id: "pixelvault",
+    name: "PixelVault",
+    summary: "Encrypted messages hidden inside a photo, audio or video.",
+    detail: "Rust engine, Flutter app, fully offline.",
+    site: "https://danielsacosta.github.io/PixelVault/",
+    repo: "https://github.com/danielsacosta/PixelVault",
+  },
+];
 
 export type Role = {
   role: string;

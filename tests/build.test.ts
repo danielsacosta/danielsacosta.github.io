@@ -18,3 +18,9 @@ test("links to bloqui", () => {
   expect(html).toContain("https://bloqui.github.io/");
   expect(html).toContain("https://github.com/bloqui/bloqui.github.io");
 });
+
+test("links to PixelVault, after bloqui", () => {
+  expect(html).toContain("https://danielsacosta.github.io/PixelVault/");
+  expect(html).toContain("https://github.com/danielsacosta/PixelVault");
+  expect(html.indexOf('id="work"')).toBeLessThan(html.indexOf('id="pixelvault"'));
+});
